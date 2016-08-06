@@ -40,6 +40,8 @@ The project contains:
  * setupWebsocket: configures socket.io to accept bidirectional traffic on upgraded http connections
  * sendSimulationsToSocket: when the webbrowser client subscribes to multiple streams (= simulations) it will send each one in series either by reading out the stored nss file or forwarding the live data (when stream = live)
 
+* SocketManager: Keeps track of all active websockets
+
 ## Website
 
 The website visualizes the simulation data with an overview of the nodes and displays charts for each value tracked either for all nodes or for 1 specific node.
