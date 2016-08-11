@@ -40,7 +40,7 @@ This guide will explain the rudimentary steps how to track extra values and add 
 
     `    long NumberOfCollisions = 0;`
 
-6. Add the variable at the end of the list to send over to the visualizer in the SimulationEventManager `onUpdateStatics` method:
+6. Add the variable at the end of the list to send over to the visualizer in the SimulationEventManager `onUpdateStatistics` method:
 
     ~~~~
     void SimulationEventManager::onUpdateStatistics(Statistics& stats) {
@@ -51,7 +51,9 @@ This guide will explain the rudimentary steps how to track extra values and add 
 		});
     ~~~~
 
-7. That's it for the ns3 simulation. Compile with ./waf or run the script (which will automatically compile first)
+7. Add the extra value name in the list in the `onStatisticsHeader` method, this is necessary for the analyzer perl script later on.
+
+8. That's it for the ns3 simulation. Compile with ./waf or run the script (which will automatically compile first)
 
 
 ## Editing the visualizer
