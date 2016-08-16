@@ -1,7 +1,10 @@
 ## General parameters
 
+ * Name: the name of the simulation
  * Seed: the seed that is used for all random number generators
- * SimulationTime: the time the simulation should run in seconds, it does not include the cooldownperiod where no more extra data is generated, but clients can still process their queues.
+
+ * SimulationTime: the time the simulation should run in seconds, it does not include the CoolDownPeriod where no more extra data is generated, but clients can still process their queues.
+ * CoolDownPeriod: the time after the simulation where new traffic isn't being generated anymore but frames in queues are still processed.
  * MaxTimeOfPacketsInQueue: The frames in EDCA queues expire after a while if this is not set high enough.
 
 ## Stations and TIM/RAW configuration
@@ -26,7 +29,6 @@
  * PropagationLossReferenceLoss: Reference loss of the log propagation model
 
  * DataMode: the datamode of a station (check MCStoWifiMode for more details which modes are available. For example 'MCS2_0' is MCS0 at 2Mhz bandwidth.
-
 
 ## Traffic
 
@@ -62,18 +64,14 @@
 
  * SensorMeasurementSize: The size of the measurement to send to the server on each traffic interval.
 
+## Visualizer
 
-TODO:
+* VisualizerIP: the ip or hostname of the visualization server, leave empty or set to 'none' to not send data
+* VisualizerPort: the port of the visualization server
+* VisualiserSamplingInterval: the sampling interval for sending data to the visualizer
 
+## Writing to files
 
-    cmd.AddValue("VisualizerIP", "IP or hostname for the visualizer server, leave empty to not send data", visualizerIP);
-    cmd.AddValue("VisualizerPort", "Port for the visualizer server", visualizerPort);
-    cmd.AddValue("VisualizerSamplingInterval", "Sampling interval of statistics in seconds", visualizerSamplingInterval);
+* APPcapFile: The name format of the .pcap file that is generated from the network data of the AP 
+* NSSFile: The full path of the .nss simulation file to write. All data sent to the visualizer will be written to the file. Note: if a visualizer is active it will also save the nss file in its simulations folder.
 
-
-    cmd.AddValue("APPcapFile", "Name of the pcap file to generate at the AP, leave empty to omit generation", APPcapFile);
-
-    cmd.AddValue("NSSFile", "Path of the nss file to write. Note: if a visualizer is active it will also save the nss file", NSSFile);
-    cmd.AddValue("Name", "Name of the simulation", name);
-
-    cmd.AddValue("CoolDownPeriod", "Period of no more traffic generation after simulation time (to allow queues to be processed) in seconds", CoolDownPeriod);
