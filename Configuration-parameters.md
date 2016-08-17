@@ -16,6 +16,11 @@
  * NRawSlotCount: Used to calculate the slot duration, -1 will automatically determine it based on the NRawSlotNum.
  * SlotFormat: 0/1, the slot format is dependent on how many bits are used in the RPS. -1 will automatically derive it from NRawSlotNum. Both NRawSlotCount and SlotFormat determine the duration according to duration = 500µs + 120 * NRawSlotCount. The slot format should be 1 if the NRawSlotCount is bigger than 8 bits or 256.
 
+### Contention within RAW slot
+If the contention within a RAW slot is more important than the number of stations then you can use the following parameters. The NSta and NRawSta will be calculated automatically. This is handy to reduce the number of stations and make the contention consistent for comparison when the number of RAW slots or TIM groups change.
+ * ContentionPerRAWSlot: The number of contention there has to be between stations inside a RAW slot. 0 means a single station per RAW slot and is contented. Set to -1 (default) to not use contention based configuration and fall back to the NSta settings.
+ * ContentionPerRAWSlotOnlyInFirstGroup: If true only the first TIM group will be filled with stations according to the required contention. This is useful to reduce the number of stations and speed up the simulation, presuming that all stations do the same thing and each TIM group is most likely equivalent to the others.
+
 ## AP Configuration
 
  * BeaconInterval: The interval of the AP beacons. To get a full DTIM cycle you need to multiply this value by NGroup.
