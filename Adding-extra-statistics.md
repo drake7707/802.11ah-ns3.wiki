@@ -64,7 +64,7 @@ The code is written in Typescript with Visual Studio Code
 
 2. Install typescript compiler (tsc) with the node package manager: `npm install -g typescript`
 
-3. Run the typescript compiler (tsc) in the forwardsocketdata/public/js/custom folder. It will use the tsconfig.json and automatically watch all .ts files for changes and automatically recompile them and group them into main.js
+3. Run the typescript compiler (tsc) in the forwardsocketdata/public/js/custom/index folder. It will use the tsconfig.json and automatically watch all .ts files for changes and automatically recompile them and group them into main.js
 
 4. In simulation.ts, in the NodeValue class add the extra variable for the value
 
